@@ -28,9 +28,20 @@ jobs:
           WACHTER_STATE: wachter-state.json
           DATA_DIR: ${{ runner.temp }}/data
         run: node scripts/wachter.js
+      - name: Portefeuille nalopen (jouw regels, versleuteld geheugen)
+        continue-on-error: true
+        env:
+          PORTEFEUILLE: ${{ secrets.PORTEFEUILLE }}
+          PORTEFEUILLE_SLEUTEL: ${{ secrets.PORTEFEUILLE_SLEUTEL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: https://ntfy.sh
+          PORTEFEUILLE_STATE: portefeuille-state.enc
+          DATA_DIR: ${{ runner.temp }}/data
+        run: node scripts/portefeuille-wachter.js
       - name: Geheugen bewaren (welke berichten al verstuurd zijn)
         run: |
           git config user.name "wachter"
           git config user.email "wachter@users.noreply.github.com"
           git add wachter-state.json
+          if [ -f portefeuille-state.enc ]; then git add portefeuille-state.enc; fi
           git diff --cached --quiet || (git commit -m "wachter: geheugen bijgewerkt" -q && git push -q)
