@@ -1,3 +1,9 @@
 {
- "startedAt": "2026-12-07T16:54:28.000Z"
+ "startedAt": "2026-12-07T16:54:28.000Z",
+ "notify": {
+  "sent": {},
+  "queue": [],
+  "lastFlush": null,
+  "day": null
+ }
 }
