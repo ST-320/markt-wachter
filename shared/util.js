@@ -31,7 +31,7 @@ export function parseNumber(raw, decimal = 'auto') {
   if (!s) return null;
   let negative = false;
   if (/^\(.*\)$/.test(s)) { negative = true; s = s.slice(1, -1); }
-  s = s.replace(/[\s €$£%]|EUR|USD|GBP|CHF/gi, '');
+  s = s.replace(/[\s €$£%]|EUR|USD|GBP|CHF/gi, '');
   if (s.startsWith('-')) { negative = !negative; s = s.slice(1); }
   else if (s.startsWith('+')) { s = s.slice(1); }
   if (s.endsWith('-')) { negative = !negative; s = s.slice(0, -1); }
