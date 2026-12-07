@@ -1,0 +1,9 @@
+{
+  "name": "markt-wachter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stuurt een korte melding naar je telefoon (ntfy) bij belangrijk marktnieuws uit officiële bronnen. Geen handelsfunctie.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "wachter": "node scripts/wachter.js" }
+}
